@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:state_app/pages/list_page.dart';
+import 'package:state_app/pages/setting_page.dart';
 import 'package:state_app/provider/list_map_provider.dart';
 
 class MyHomePage extends StatefulWidget {
@@ -45,7 +46,37 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget build(BuildContext context) {
     // print('main build!');
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title), centerTitle: true),
+      appBar: AppBar(
+        title: Text(widget.title),
+        centerTitle: true,
+        actions: [
+          PopupMenuButton(
+            itemBuilder: (context) {
+              return [
+                PopupMenuItem(
+                  child: Row(
+                    children: [
+                      Icon(Icons.settings),
+                      SizedBox(width: 11),
+                      Text("Settings"),
+                    ],
+                  ),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return SettingPage();
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ];
+            },
+          ),
+        ],
+      ),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(8.0),
